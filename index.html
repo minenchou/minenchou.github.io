@@ -17,10 +17,11 @@
     })();
   </script>
   -->
+  <style id="colors">:root{--bg:#fbfaf8;--blush:#fbfaf8;--ink:#1c1c1c;--body:#3a3a3a;--muted:#666666;--faint:#8e8e8e;--line:#e6e3de;--accent:#5673a8;--accent-soft:#eef1f7;--accent-2:#5673a8;--accent-2-soft:#eef1f7;--highlight:#5673a8;--highlight-soft:#eef1f7}</style>
   <style>
-    :root { --serif: "Source Serif 4", "Noto Serif TC", "Songti TC", Georgia, serif;--bg: #fbfaf8; --ink: #1c1c1c; --body: #3a3a3a; --muted: #666; --faint: #8e8e8e; --line: #e6e3de; --accent: #5673a8; --soft: #eef1f7; color-scheme: light; }
+    :root { --serif: "Source Serif 4", "Noto Serif TC", "Songti TC", Georgia, serif; color-scheme: light; }
     /* Dark mode disabled
-    :root[data-theme="dark"] { --bg: #111213; --ink: #ececec; --body: #c9c9c9; --muted: #9a9a9a; --faint: #767676; --line: #262829; --accent: #9fb6df; --soft: #1c212b; color-scheme: dark; }
+    :root[data-theme="dark"] { --bg: #111213; --ink: #ececec; --body: #c9c9c9; --muted: #9a9a9a; --faint: #767676; --line: #262829; --accent: #9fb6df; --accent-soft: #1c212b; color-scheme: dark; }
     */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -61,7 +62,7 @@
     .menu-toggle .bars span:nth-child(1) { top: 0; }
     .menu-toggle .bars span:nth-child(2) { top: 5.25px; }
     .menu-toggle .bars span:nth-child(3) { top: 10.5px; }
-    .menu-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--soft); }
+    .menu-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
     .menu-toggle[aria-expanded="true"] .bars span:nth-child(1) { top: 5.25px; transform: rotate(45deg); }
     .menu-toggle[aria-expanded="true"] .bars span:nth-child(2) { opacity: 0; }
     .menu-toggle[aria-expanded="true"] .bars span:nth-child(3) { top: 5.25px; transform: rotate(-45deg); }
@@ -112,14 +113,14 @@
 
     .menu-panel { position: fixed; top: 70px; left: 20px; z-index: 25; width: 236px;
                   padding: 14px 18px 12px; border-radius: 14px;
-                  background: var(--soft);
+                  background: var(--accent-soft);
                   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
                   box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--accent) 40%, transparent);
                   opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top left;
                   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
     .menu-panel.open { opacity: 1; visibility: visible; transform: none;
                        transition: opacity .18s ease, transform .18s ease, visibility 0s; }
-    .menu-panel .tl { --dotbg: var(--soft); }
+    .menu-panel .tl { --dotbg: var(--accent-soft); }
     .menu-panel .tl a { padding: 8px 0; font-size: 13px; color: var(--body); }
     .menu-panel .tl a.active { color: var(--accent); }
     .menu-scrim { position: fixed; inset: 0; z-index: 24; background: color-mix(in srgb, var(--bg) 88%, transparent);
@@ -157,7 +158,7 @@
     .role { margin-top: 10px; color: var(--muted); font-size: 17px; }
     .links { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15.5px; font-weight: 600; }
     .portrait { position: relative; width: 160px; aspect-ratio: 1 / 1; border-radius: 50%; overflow: hidden;
-                background: var(--soft); margin-top: -8px; }
+                background: var(--accent-soft); margin-top: -8px; }
     .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .portrait .mono { position: absolute; inset: 0; display: grid; place-items: center;
                       font-family: var(--serif); font-size: 40px; color: var(--accent); opacity: .55; }
@@ -173,7 +174,7 @@
 
     .interests { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 40px; }
     .interests li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: center; }
-    .interests .icon { width: 40px; height: 40px; border-radius: 8px; background: var(--soft);
+    .interests .icon { width: 40px; height: 40px; border-radius: 8px; background: var(--accent-soft);
                        display: grid; place-items: center; overflow: hidden; }
     .interests .icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .interests .icon.empty::after { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: .5; }
