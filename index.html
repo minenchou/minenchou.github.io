@@ -4,6 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Min-En (Elsa) Chou</title>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      try {
+        if (q.has('elsa-notrack')) localStorage.setItem('umami.disabled', '1');
+        if (q.has('elsa-track')) localStorage.removeItem('umami.disabled');
+      } catch (e) {}
+      if (q.has('elsa-notrack') || q.has('elsa-track')) {
+        q.delete('elsa-notrack');
+        q.delete('elsa-track');
+        history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+      }
+    })();
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="eeccd04c-0e2b-41e4-953a-7efaa099447e" data-domains="minenchou.github.io"></script>
   <meta name="description" content="Min-En (Elsa) Chou.">
   <link rel="icon" id="favicon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Cstyle%3E.s%7Bfill:none%3Bstroke:%235673a8%7D.f%7Bfill:%235673a8%7D%40media%20%28prefers-color-scheme:dark%29%7B.s%7Bstroke:%239fb6df%7D.f%7Bfill:%239fb6df%7D%7D%3C/style%3E%3Cpath%20class='s'%20d='M22.96%209.04A9.84%209.84%200%201%200%2022.96%2022.96'%20stroke-width='3.84'%20stroke-linecap='round'/%3E%3Ccircle%20class='f'%20cx='16'%20cy='16'%20r='3.48'/%3E%3C/svg%3E">
   <base target="_blank">
@@ -267,12 +282,12 @@
         <h1 data-i18n="name">Min-En (Elsa) Chou</h1>
         <p class="role" data-i18n="role">Experimental AMO physics・Optical engineering・Scientific visualization</p>
         <div class="links">
-          <a href="cv.pdf" data-i18n="cv">CV</a>
-          <a href="https://scholar.google.com/citations?user=KDKMqLIAAAAJ&hl=en">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/elsa-c/">LinkedIn</a>
-          <a href="https://github.com/minenchou">GitHub</a>
-          <a href="https://clinqclinqstudio.notion.site/">Notes</a>
-          <a href="https://clinqclinq.studio/" data-i18n="studio">Studio</a>
+          <a href="cv.pdf" data-i18n="cv" data-umami-event="link" data-umami-event-to="cv" data-umami-event-from="header">CV</a>
+          <a href="https://scholar.google.com/citations?user=KDKMqLIAAAAJ&hl=en" data-umami-event="link" data-umami-event-to="scholar" data-umami-event-from="header">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/elsa-c/" data-umami-event="link" data-umami-event-to="linkedin" data-umami-event-from="header">LinkedIn</a>
+          <a href="https://github.com/minenchou" data-umami-event="link" data-umami-event-to="github" data-umami-event-from="header">GitHub</a>
+          <a href="https://clinqclinqstudio.notion.site/" data-umami-event="link" data-umami-event-to="notes" data-umami-event-from="header">Notes</a>
+          <a href="https://clinqclinq.studio/" data-i18n="studio" data-umami-event="link" data-umami-event-to="studio" data-umami-event-from="header">Studio</a>
         </div>
       </div>
       <div class="portrait">
@@ -284,7 +299,7 @@
     <section id="about">
       <h2 data-i18n="h_about">About</h2>
       <p data-i18n="about1">At National Tsing Hua University, I spent 3+ years co-building an ultracold lithium–cesium apparatus from bare optical table to working experiment. I then spent 2.5 years in optical R&D at LARGAN Precision, designing imaging lenses and image-processing tools.</p>
-      <p data-i18n="about2">Outside my research, I run <a href="https://clinqclinq.studio/">clinqclinq studio</a>, a small space for playful interactive and visual pieces.</p>
+      <p data-i18n="about2">Outside my research, I run <a href="https://clinqclinq.studio/" data-umami-event="link" data-umami-event-to="studio" data-umami-event-from="about">clinqclinq studio</a>, a small space for playful interactive and visual pieces.</p>
     </section>
 
     <section id="interests">
@@ -460,7 +475,7 @@
         nav_contact: '聯絡',
         h_about: '關於我',
         about1: '在國立清華大學期間，我花了三年多參與建造一套超冷鋰銫原子實驗系統，從一張空的光學桌執行到可以運作的實驗。之後我在大立光電兩年半從事光學研發，設計成像鏡頭並開發影像處理工具。',
-        about2: '研究之外，我經營 <a href="https://clinqclinq.studio/">clinqclinq studio</a>，一個發表趣味互動與視覺作品的小小空間。',
+        about2: '研究之外，我經營 <a href="https://clinqclinq.studio/" data-umami-event="link" data-umami-event-to="studio" data-umami-event-from="about">clinqclinq studio</a>，一個發表趣味互動與視覺作品的小小空間。',
         h_interests: '研究興趣',
         i1_t: '自主運作的超冷原子系統',
         i2_t: 'AI 驅動的研究與光學設計',
@@ -533,7 +548,9 @@
       if (initial === 'zh') apply('zh');
 
       btn.addEventListener('click', function () {
-        apply(document.documentElement.lang === 'zh-Hant' ? 'en' : 'zh');
+        var to = document.documentElement.lang === 'zh-Hant' ? 'en' : 'zh';
+        apply(to);
+        if (window.umami) window.umami.track('lang', { to: to });
       });
     })();
 
