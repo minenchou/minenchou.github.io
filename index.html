@@ -45,8 +45,12 @@
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body { background: var(--bg); color: var(--ink); font: 400 14px/1.7 var(--serif); -webkit-font-smoothing: antialiased; }
-    html[lang="zh-Hant"] body { line-height: 1.85; }
     a { color: var(--accent); text-decoration: none; }
+    [data-i18n-hold] { display: grid !important; }
+    a[data-i18n-hold], span[data-i18n-hold] { display: inline-grid !important; }
+    [data-i18n-hold] > .i18n-v { grid-area: 1 / 1; visibility: hidden; display: block; }
+    [data-i18n-hold] > .i18n-v.on { visibility: inherit; }
+    :is(.org, .detail, .authors) > .i18n-v[lang="zh-Hant"] { line-height: 1.85; }
 
     .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: var(--bar-h); transition: background-color .3s; }
     .bar.scrolled { background: linear-gradient(180deg, color-mix(in srgb, #ffffff 22%, transparent), color-mix(in srgb, #ffffff 4%, transparent)),
@@ -108,7 +112,7 @@
                   transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s; }
     .menu-panel.open { opacity: 1; visibility: visible; transform: none; transition: opacity .18s ease, transform .18s ease, visibility 0s; }
     .menu-panel .tl a { padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--body);
-                        font: 500 11px/1.4 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+                        font: 500 11px/16px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
     html[lang="zh-Hant"] .menu-panel .tl a { font-size: 13px; letter-spacing: 0.16em; }
     .menu-panel .tl li:last-child a { border-bottom: 0; }
     .menu-panel .tl a.active, .menu-panel .tl a:hover { color: var(--accent); }
@@ -132,8 +136,11 @@
     @media (max-width: 640px) { .wrap { padding-top: calc(var(--bar-h) + 16px); } }
 
     header { display: grid; grid-template-columns: 1fr 176px; gap: 48px; align-items: center; }
-    h1 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+    h1 { font-family: Fraunces, Georgia, serif; font-weight: 500; font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.02em;
+         font-variation-settings: "opsz" 19; }
+    @media (min-width: 641px) and (max-width: 1023px) { h1 { font-size: 40px; } }
     .role { margin-top: 16px; max-width: 560px; color: var(--body); font-size: 17px; line-height: 1.75; font-weight: 300; text-wrap: balance; }
+    .role > [lang="zh-Hant"] { font-size: 14px; }
     .links { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; font-size: 13px; }
     .socials { display: contents; }
     .links .social { display: grid; place-items: center; padding: 11px; margin: -11px; background: none; color: var(--ink); }
@@ -154,7 +161,7 @@
       background: linear-gradient(var(--uline), var(--uline)) no-repeat; transition: color .15s; }
     .links a { display: inline-block; padding: 12px 0; line-height: 20px; background-position: 0 calc(100% - 11px); background-size: 100% 1px; }
     section > p a { white-space: nowrap; padding-bottom: 1px; background-position: 0 100%; background-size: 100% 1px; }
-    .links a::after, section > p a::after { content: "↗"; display: inline-block; margin-left: 4px; font-size: 0.85em; color: var(--muted);
+    .links a::after, section > p a::after { content: "↗"; display: inline-block; grid-area: 1 / 2; margin-left: 4px; font-size: 0.85em; color: var(--muted);
                                             transition: transform .2s, color .15s; }
     .links a:hover, section > p a:hover { --uline: var(--accent); color: var(--accent); }
     .links a:hover::after, section > p a:hover::after { color: var(--accent); transform: translate(1px, -1px); }
@@ -199,7 +206,7 @@
     .pubs .authors b { color: var(--ink); font-weight: 600; }
     .pubs li > div:last-child { margin-top: 2px; color: var(--muted); font-size: 13px; }
     .pubs .venue { font-style: italic; }
-    .pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; vertical-align: 1px;
+    .pill { position: relative; display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; vertical-align: 1px;
             font: 500 11px/16px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
             background: var(--glass-bg); box-shadow: var(--glass-edge), 0 1px 3px color-mix(in srgb, var(--shade) 10%, transparent);
             transition: color .15s, box-shadow .15s; }
@@ -222,7 +229,7 @@
       .links { margin-left: -6px; gap: 0 8px; flex-wrap: nowrap; }
       .links a { padding: 12px 6px; background-origin: content-box; background-clip: content-box; background-position: 0 100%; }
       .links .social { margin: -11px -5px; }
-      .pill { padding: 12px 10px; margin: -10px 0 -10px 4px; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+      .pill::before { content: ""; position: absolute; inset: -12px -4px; }
     }
   </style>
 </head>
@@ -495,21 +502,30 @@
         ed_o: '國立清華大學 · 台灣新竹',
         ed1_d: '碩士論文：《架設一套用以產生超冷鋰、銫原子的緊密型實驗裝置》。',
         ed2_t: '物理學學士',
-        ed2_d: '以全班前 10% 的成績畢業，並獲 2014 及 2015 兩次書卷獎。',
+        ed2_d: '全班前 10% 成績畢業，獲 2014 及 2015 兩次書卷獎。',
         h_contact: '聯絡方式',
         contact_intro: '如需更多資訊，歡迎來信 elsamechou[a]gmail.com。'
       };
 
       var nodes = document.querySelectorAll('[data-i18n]');
       var EN = [];
-      nodes.forEach(function (el, i) { EN[i] = el.innerHTML; });
+      nodes.forEach(function (el, i) {
+        EN[i] = el.innerHTML;
+        if (!el.closest('.sidenav')) el.setAttribute('data-i18n-hold', '');
+      });
       var btn = document.getElementById('langToggle');
 
       function apply(lang) {
         var zh = lang === 'zh';
         nodes.forEach(function (el, i) {
           var k = el.getAttribute('data-i18n');
-          el.innerHTML = zh && ZH[k] != null ? ZH[k] : EN[i];
+          var zhText = ZH[k] != null ? ZH[k] : EN[i];
+          if (el.hasAttribute('data-i18n-hold')) {
+            el.innerHTML = '<span class="i18n-v' + (zh ? '' : ' on') + '" lang="en">' + EN[i] + '</span>' +
+                           '<span class="i18n-v' + (zh ? ' on' : '') + '" lang="zh-Hant">' + zhText + '</span>';
+          } else {
+            el.innerHTML = zh ? zhText : EN[i];
+          }
         });
         document.documentElement.lang = zh ? 'zh-Hant' : 'en';
         btn.textContent = zh ? 'EN' : '中';
@@ -523,7 +539,7 @@
       var q = new URLSearchParams(location.search).get('lang');
       if (q === 'zh' || q === 'en') initial = q;
       else { try { initial = localStorage.getItem('lang') || 'en'; } catch (e) {} }
-      if (initial === 'zh') apply('zh');
+      apply(initial);
 
       btn.addEventListener('click', function () {
         var to = document.documentElement.lang === 'zh-Hant' ? 'en' : 'zh';
