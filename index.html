@@ -173,10 +173,8 @@
     .interests { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 28px; }
     @media (min-width: 641px) and (max-width: 1023px) { .interests { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 40px; } }
     .interests li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
-    .interests .icon { width: 40px; height: 40px; display: grid; place-items: center; overflow: hidden; }
-    .interests .icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
-    .interests .icon.empty { width: 11px; height: 11px; overflow: visible; }
-    .interests .icon.empty::after { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: .5; }
+    .interests .icon { width: 11px; height: 11px; display: grid; place-items: center; }
+    .interests .icon::after { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--accent); opacity: .5; }
     .interests strong { display: block; font-size: 15px; font-weight: 400; line-height: 1.45; }
 
     .entries, .pubs { list-style: none; }
@@ -286,12 +284,12 @@
     <section id="interests">
       <h2 data-i18n="h_interests">Research interests</h2>
       <ul class="interests">
-        <li><div class="icon"><img src="icons/ai-hardware.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i1_t">Autonomous ultracold atoms</strong></div></li>
-        <li><div class="icon"><img src="icons/quantum-data.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i2_t">AI for research and optics</strong></div></li>
-        <li><div class="icon"><img src="icons/neutral-atom.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i3_t">Neutral-atom platforms</strong></div></li>
-        <li><div class="icon"><img src="icons/seeing-quantum.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i4_t">Seeing quantum phenomena</strong></div></li>
-        <li><div class="icon"><img src="icons/resource-estimation.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i5_t">Quantum resource estimation</strong></div></li>
-        <li><div class="icon"><img src="icons/decoder.svg" alt="" onerror="this.parentNode.classList.add('empty');this.remove()"></div><div><strong data-i18n="i6_t">Quantum error correction</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i1_t">Autonomous ultracold atoms</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i2_t">AI for research and optics</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i3_t">Neutral-atom platforms</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i4_t">Seeing quantum phenomena</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i5_t">Quantum resource estimation</strong></div></li>
+        <li><div class="icon"></div><div><strong data-i18n="i6_t">Quantum error correction</strong></div></li>
       </ul>
     </section>
 
